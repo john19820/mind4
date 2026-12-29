@@ -17,7 +17,7 @@ mg.appendChild(mt);svg.appendChild(mg);svg.appendChild(sc);wr.appendChild(svg);D
 var md=D.createElement('div');
 function mk(t,a){var e=D.createElementNS(NS,t);if(a)for(var k in a)e.setAttribute(k,''+a[k]);return e;}
 function dec(s){md.innerHTML=s;return md.textContent||md.innerText||'';}
-function cln(h){return h?(''+h).replace(/<span\s+class=["']?mm-ext-pad["']?[^>]*><\/span>/gi,'').replace(/(?:⭐|[234]\uFE0F?\u20E3|[❷❸❹])+(\s*(?:<\/[^>]+>\s*)*)$/,'$1'):'';}
+function cln(h){if(!h)return'';var s=(''+h).replace(/<span\s+class=["']?mm-ext-pad["']?[^>]*><\/span>/gi,'');if(R._isSectionNumVisible===false)s=s.replace(/<span\b[^>]*class=["']?[^"']*\bsec\b[^"']*["']?[^>]*>[\s\S]*?<\/span>/gi,'');return s.replace(/(?:⭐|[234]\uFE0F?\u20E3|[❷❸❹])+(\s*(?:<\/[^>]+>\s*)*)$/,'$1');}
 function kids(n){return n?(n.children||n._children||[]):[];}
 function l2s(r){return r?((r.children||[]).concat(r._children||[])):[];}
 function fid(n,id){if(!n)return null;if(n._id===id)return n;var c=kids(n);for(var i=0;i<c.length;i++){var f=fid(c[i],id);if(f)return f;}return null;}
